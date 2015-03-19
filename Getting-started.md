@@ -1,9 +1,3 @@
-
-This project contains a **Windows PowerShell module** that allow you to easily interact with the **SDL Tridion** content management system and perform various administrative tasks.
-
-Currently supported Tridion versions: 2011 SP1, 2013 GA, and 2013 SP1.
-
-
 ### How to get started:
 
 * Ensure that you can run scripts you have downloaded, by calling Set-ExecutionPolicy. I recommend the RemoteSigned policy. See [Using the Set-ExecutionPolicy Cmdlet](http://technet.microsoft.com/en-us/library/ee176961.aspx) and [Running Windows PowerShell Scripts](http://technet.microsoft.com/en-us/library/ee176949.aspx) for more information.

@@ -14,6 +14,7 @@
 ### Help
 
 You can get the list of all of the commands by typing this in PowerShell: 
+
 `Get-Command -Module Tridion-CoreService` 
 
 Each of the commands also has help information available (including examples), which you can read by calling `Get-Help nameOfCommand` (e.g. `Get-Help Get-TridionUser`).

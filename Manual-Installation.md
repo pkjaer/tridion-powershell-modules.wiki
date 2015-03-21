@@ -3,9 +3,9 @@
 * Ensure that you can run scripts you have downloaded, by calling `Set-ExecutionPolicy`. I recommend the `RemoteSigned` policy. See [Using the Set-ExecutionPolicy Cmdlet](http://technet.microsoft.com/en-us/library/ee176961.aspx) for more information.
 * Download the ZIP for the [latest release](https://github.com/pkjaer/tridion-powershell-modules/releases).
 * Open the _Properties_ of the ZIP file and click the _Unblock_ button (if available).
-* Extract all files from the ZIP and place them in a new _Tridion-CoreService_ directory in your PowerShell Modules folder (default: %UserProfile%\Documents\WindowsPowerShell\Modules).
+* Extract all files from the ZIP and rename the root folder from "tridion-powershell-modules-x.x.x" to "Tridion-CoreService".
+* Copy the _Tridion-CoreService_ directory to your PowerShell Modules folder (default: %UserProfile%\Documents\WindowsPowerShell\Modules).
   * Create the necessary directories if they do not exist already.
-  * Rename the root folder from "tridion-powershell-modules-x.x.x" to "Tridion-CoreService".
 * Start a new PowerShell terminal and type: `Import-Module Tridion-CoreService`
 * Optionally, set the Tridion version and connection options by calling `Set-TridionCoreServiceSettings`. By default it will connect to a 2011 SP1 Core Service on the local machine using wsHttp. That works on all supported Tridion versions, but if you have a newer version installed you may wish to update the version used by the modules.
 * Call `Get-TridionUser` to test if everything is working. 

@@ -7,7 +7,7 @@ Currently supported Tridion versions: 2011 SP1, 2013 GA, and 2013 SP1.
 The quickest way to install is to use the provided script:
 
 1. Open a Windows PowerShell (v3.0+) console. 
-2. Ensure that you can run scripts you have downloaded, by calling `Set-ExecutionPolicy`. I recommend the `RemoteSigned` policy. See [Using the Set-ExecutionPolicy Cmdlet](http://technet.microsoft.com/en-us/library/ee176961.aspx) and [Running Windows PowerShell Scripts](http://technet.microsoft.com/en-us/library/ee176949.aspx) for more information.
+2. Ensure that you can run scripts you have downloaded, by calling `Set-ExecutionPolicy`. I recommend the `RemoteSigned` policy. See [Using the Set-ExecutionPolicy Cmdlet](http://technet.microsoft.com/en-us/library/ee176961.aspx) for more information.
 3. Start the installation by executing the following line:
 
 `(New-Object Net.WebClient).DownloadString("https://raw.githubusercontent.com/pkjaer/tridion-powershell-modules/master/Installation/Install.ps1") | iex`

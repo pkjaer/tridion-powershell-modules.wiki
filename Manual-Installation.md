@@ -1,6 +1,6 @@
 ### How to get started:
 
-1. Ensure that you can run scripts you have downloaded, by calling `Set-ExecutionPolicy`. We recommend the `RemoteSigned` policy. See [Using the Set-ExecutionPolicy Cmdlet](http://technet.microsoft.com/en-us/library/ee176961.aspx) for more information.
+1. Ensure that you can run unsigned scripts, by calling `Set-ExecutionPolicy`. We recommend the `RemoteSigned` policy. See [Using the Set-ExecutionPolicy Cmdlet](http://technet.microsoft.com/en-us/library/ee176961.aspx) for more information.
 2. Download the ZIP for the [latest release](https://github.com/pkjaer/tridion-powershell-modules/releases).
 3. Open the _Properties_ of the ZIP file and click the _Unblock_ button (if available).
 4. Extract all files from the ZIP and rename the root folder from "tridion-powershell-modules-x.x.x" to "Tridion-CoreService".

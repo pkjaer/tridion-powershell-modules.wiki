@@ -7,7 +7,7 @@ This function returns a list of items within a given organizational item, option
 		$filter = new-object Tridion.ContentManager.CoreService.Client.OrganizationalItemItemsFilterData;
 		$filter.ItemTypes = $itemTypes;
 		$filter.Recursive = $true;
-		return $client.GetList($id, $filter) | Get-TridionItem;
+		$client.GetList($id, $filter) | Get-TridionItem;
 		$client.Close();
 	}
 

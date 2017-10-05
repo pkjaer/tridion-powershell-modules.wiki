@@ -15,7 +15,7 @@ This function returns a list of items within a given organizational item, option
 
 ### Example usage
 
-    Get-TridionChildItem -Id 'tcm:1-1-2' -ItemTypes 2,32,2048 -Recursive | Select Title
+	Get-TridionChildItem -Id 'tcm:1-1-2' -ItemTypes 2,32,2048 -Recursive | Select Title
 
 Gets a list of all Folders, Component Templates, and Template Building Blocks within the folder with ID 'tcm:1-1-2' and then outputs their titles.
 
@@ -51,6 +51,6 @@ This function returns a list of all Multimedia Components that have the same fil
 
 ### Example usage
 
-Get-DuplicateFileNames -Folder 'tcm:1-1-2'
+	Get-DuplicateFileNames -Folder 'tcm:1-1-2'
 
 Outputs a list of Multimedia Components that have duplicate file names and are located within the folder with ID 'tcm:1-1-2'.

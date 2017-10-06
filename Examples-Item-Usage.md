@@ -39,4 +39,7 @@ Gets a list of all Folders, Component Templates, and Template Building Blocks wi
     
 ### Example usage    
     
-    Get-TridionChildItem -Id "tcm:1-1-2" -ItemType 8 | % { Get-TridionItemUsage -Id $_.Id } | Select-Object @{ Name = "Schema"; Expression = { $_.Schema.Title }}, @{ Expression={$_.Title}; Label="Item Title"}
+    Get-TridionChildItem -Id "tcm:1-1-2" -ItemType 8 `
+        | Foreach-Object { Get-TridionItemUsage -Id $_.Id } `
+        | Select-Object @{ Name = "Schema"; Expression = { $_.Schema.Title }}, `
+            @{ Label="Item Title"; Expression={$_.Title}}

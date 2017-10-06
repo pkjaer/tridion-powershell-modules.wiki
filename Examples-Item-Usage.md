@@ -2,12 +2,12 @@
 This function returns a list of items within a given organizational item, optionally recursively and filtered by item types.
 
 ### The Code
-	function Get-TridionChildItem([string]$Id, [int[]]$ItemTypes, [switch]$Recursive, [switch]$ExpandProperties)
+	function Get-TridionChildItem([string]$Id, [int[]]$ItemType, [switch]$Recursive, [switch]$ExpandProperties)
 	{
 		$client = Get-TridionCoreServiceClient;
 		$filter = new-object Tridion.ContentManager.CoreService.Client.OrganizationalItemItemsFilterData;
-		$filter.ItemTypes = $itemTypes;
-		$filter.Recursive = $true;
+		$filter.ItemTypes = $itemType;
+		$filter.Recursive = $Recursive;
 
 		if ($ExpandProperties)
 		{
@@ -30,15 +30,13 @@ Gets a list of all Folders, Component Templates, and Template Building Blocks wi
   
 ### The Code
   
-    function Get-TridionItemUsages([string]$Id)
+    function Get-TridionItemUsage([string]$Id)
     {
         $usingfilter = New-Object Tridion.ContentManager.CoreService.Client.UsingItemsFilterData;
         $client = Get-TridionCoreServiceClient;
-        return $client.GetList($Id, $usingfilter);
+        return $client.GetList($Id, $usingfilter) | Get-TridionItem;
     }
     
 ### Example usage    
     
-    #Get all Schemas
-    Get-TridionChildItems -Id "tcm:1-1-2" -ItemTypes 8 | % { Get-TridionItemUsages -Id $_.Id } | Select-Object @{ Name = "Schema"; Expression = { $Schema.Title }}, 
-        @{ Expression={$_.Title}; Label="Item Title"}
+    Get-TridionChildItem -Id "tcm:1-1-2" -ItemType 8 | % { Get-TridionItemUsage -Id $_.Id } | Select-Object @{ Name = "Schema"; Expression = { $_.Schema.Title }}, @{ Expression={$_.Title}; Label="Item Title"}

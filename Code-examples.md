@@ -107,7 +107,7 @@ Which will output
 ## Get list of users and their groups
 
 ### The Code
-    function Get-GroupMembershipSummaryAlternative()
+    function Get-GroupMembershipSummary()
     {
         $result = @();
         $users = Get-TridionUsers -ExpandProperties;

@@ -1,4 +1,4 @@
-## Get list of users 
+## Get List of All Users
 
 To get a list of all users name, use the following command
 

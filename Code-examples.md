@@ -54,3 +54,27 @@ This function returns a list of all Multimedia Components that have the same fil
 	Get-DuplicateFileNames -Folder 'tcm:1-1-2'
 
 Outputs a list of Multimedia Components that have duplicate file names and are located within the folder with ID 'tcm:1-1-2'.
+
+
+## Get list of users and their groups
+
+### The Code
+    function Get-GroupMembershipSummaryAlternative()
+    {
+        $result = @();
+        $users = Get-TridionUsers -ExpandProperties;
+
+        foreach ($user in $users)
+        {
+            $groups = $user.GroupMemberships | Select-Object Group -ExpandProperty Group | Select-Object IdRef,Title;
+            $entry = New-Object PSObject;
+            $entry | Add-Member -MemberType NoteProperty -Name "Name" -Value $user.Title;
+            $entry | Add-Member -MemberType NoteProperty -Name "IsAdmin" -Value ($user.Privileges -eq 1);
+            $entry | Add-Member -MemberType NoteProperty -Name "Groups" -Value @($groups);
+
+            $result += $entry;
+        }
+
+        return $result;
+    }
+

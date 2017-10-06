@@ -3,13 +3,21 @@ This function returns a list of items within a given organizational item, option
 
 ### The code
 
-	function Get-TridionChildItem([string]$Id, [int[]]$ItemTypes, [switch]$Recursive)
+	function Get-TridionChildItem([string]$Id, [int[]]$ItemType, [switch]$Recursive, [switch]$ExpandProperties)
 	{
 		$client = Get-TridionCoreServiceClient;
 		$filter = new-object Tridion.ContentManager.CoreService.Client.OrganizationalItemItemsFilterData;
-		$filter.ItemTypes = $itemTypes;
-		$filter.Recursive = $true;
-		$client.GetList($id, $filter) | Get-TridionItem;
+		$filter.ItemTypes = $itemType;
+		$filter.Recursive = $Recursive;
+
+		if ($ExpandProperties)
+		{
+			return $client.GetList($id, $filter) | Get-TridionItem;
+		}
+		else 
+		{
+			return $client.GetList($id, $filter);	
+		}
 		$client.Close();
 	}
 

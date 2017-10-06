@@ -78,6 +78,19 @@ This function returns a list of all Multimedia Components that have the same fil
 
 Outputs a list of Multimedia Components that have duplicate file names and are located within the folder with ID 'tcm:1-1-2'.
 
+## Get list of users 
+
+To get a list of all users name, use the following command
+
+`Get-TridionUser | Select Title`
+
+Which will output
+
+    Title                   
+    -----                   
+    PETER-LAPTOP\Peter      
+    peter-laptop\tridionuser
+    PETER-LAPTOP\Nobody 
 
 ## Get list of users and their groups
 

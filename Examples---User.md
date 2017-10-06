@@ -27,9 +27,8 @@ Which will output
 ## Get list of users and their groups
 
 ### The Code
-    function Get-GroupMembershipSummaryAlternative()
+    function Get-GroupMembershipSummary()
     {
-        $result = @();
         $users = Get-TridionUsers -ExpandProperties;
 
         foreach ($user in $users)
@@ -39,9 +38,7 @@ Which will output
             $entry | Add-Member -MemberType NoteProperty -Name "Name" -Value $user.Title;
             $entry | Add-Member -MemberType NoteProperty -Name "IsAdmin" -Value ($user.Privileges -eq 1);
             $entry | Add-Member -MemberType NoteProperty -Name "Groups" -Value @($groups);
-
-            $result += $entry;
+            Write-Output $entry;
         }
-
-        return $result;
     }
+    

@@ -92,6 +92,18 @@ Which will output
     peter-laptop\tridionuser
     PETER-LAPTOP\Nobody 
 
+## Get Current User 
+
+Get the name of the user currently being used by the script with the following command
+
+`Get-TridionUser -Current | Select Title`
+
+Which will output
+
+    Title                   
+    -----                   
+    peter-laptop\tridionuser
+
 ## Get list of users and their groups
 
 ### The Code
